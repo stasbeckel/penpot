@@ -1,0 +1,69 @@
+/* Brand layer on top of the Penpot UI: Geist instead of Work Sans, and the mono
+   greys of the slaw@. portfolio instead of Penpot's mint and purple.
+   Loaded after Penpot's own CSS (nginx injects it before </head>). */
+
+@font-face {
+  font-family: "slawgeist";
+  src: url("/slaw/fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+/* The UI in Geist. Text that belongs to a design keeps its own font: the text
+   editor and font previews set font-family inline, and are left alone here. */
+body, body *:not([style*="font-family"]):not([contenteditable] *):not(svg *):not(code):not(pre):not(code *):not(pre *) {
+  font-family: "slawgeist", "vazirmatn", sans-serif !important;
+}
+
+.default.default {
+  --color-background-primary: #0e0e0f;
+  --color-background-secondary: #000000;
+  --color-background-tertiary: #161617;
+  --color-background-quaternary: #242426;
+  --color-background-default: #0e0e0f;
+  --color-background-disabled: #242426;
+  --color-accent-default: #242426;
+  --color-foreground-primary: #ffffff;
+  --color-foreground-secondary: #8d8d8f;
+  --color-icon-default: #8d8d8f;
+  --color-accent-primary: #ffffff;
+  --color-accent-primary-muted: #3a3a3d;
+  --color-accent-tertiary: #2c7bff;   /* selection on the canvas: must stand out */
+  --color-accent-overlay: rgba(255, 255, 255, 0.6);
+  --color-accent-select: rgba(255, 255, 255, 0.08);
+  --color-accent-background-select: rgba(255, 255, 255, 0.16);
+  --color-accent-success: #34c759;
+  --color-overlay-default: rgba(0, 0, 0, 0.6);
+  --color-overlay-onboarding: rgba(0, 0, 0, 0.9);
+}
+
+.light.light {
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #ebebed;
+  --color-background-tertiary: #f4f4f5;
+  --color-background-quaternary: #e4e4e6;
+  --color-background-default: #ffffff;
+  --color-background-disabled: #e4e4e6;
+  --color-accent-default: #e4e4e6;
+  --color-foreground-primary: #0b0b0b;
+  --color-foreground-secondary: #6b6b70;
+  --color-icon-default: #6b6b70;
+  --color-accent-primary: #0b0b0b;
+  --color-accent-primary-muted: #d4d4d6;
+  --color-accent-tertiary: #2c7bff;
+  --color-accent-overlay: rgba(11, 11, 11, 0.6);
+  --color-accent-select: rgba(0, 0, 0, 0.06);
+  --color-accent-background-select: rgba(0, 0, 0, 0.12);
+  --color-accent-success: #34c759;
+}
+
+/* The site's text tracking: Geist reads best a little tighter */
+body { letter-spacing: -0.005em; }
+
+/* Sign-in page: the brand line instead of Penpot's illustration */
+.main_ui_auth__login-illustration { display: flex; align-items: flex-end; justify-content: flex-start; padding: 56px; }
+.main_ui_auth__login-illustration img { display: none; }
+.main_ui_auth__login-illustration::after {
+  content: "Дизайн, ИИ\A и готовый сайт\A в одном месте.";
+  white-space: pre; color: var(--color-foreground-primary);
+  font-size: clamp(40px, 5vw, 76px); line-height: 1.02; letter-spacing: -0.045em; font-weight: 500;
+}
